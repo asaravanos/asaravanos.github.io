@@ -335,7 +335,6 @@
       <div class="pubs-note">* Equal contribution. See <a href="https://scholar.google.com/citations?user=6XP9s1MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> for full list of publications.</div>
 
       <article class="pub">
-        <!-- TODO: add PDF/Cite once available -->
         <img class="pub-img" src="assets/img/papers/flowoptpolicy.png" alt="Paper visualization" />
         <div>
           <h3 class="pub-title">Learning to Optimize Actions with Flows</h3>
@@ -343,10 +342,20 @@
           <p class="pub-venue"><span class="venue-name">International Conference on Learning Representations (ICLR)</span>, 2027 - Submitted.</p>
           <div class="btns">
             <a class="btn" data-role="abstract" href="#">Abstract</a>
+            <a class="btn" href="https://arxiv.org/pdf/2611.40804">PDF</a>
+            <a class="btn" data-role="cite" href="#">Cite</a>
           </div>
           <div class="abstract-box" hidden>
 Model-based planning requires repeatedly solving complex non-convex optimization problems over action sequences. Sampling-based optimizers are most commonly used, yet their handcrafted updates cannot exploit structure shared across planning instances. From a complementary perspective, expressive generative policies produce action sequences directly without optimizing them over the planning horizon using a predictive model. We bridge these two paradigms by introducing <strong>FlowOpt Policy</strong>, which casts the optimization of action sequences as a learned transport problem. Rather than reweighting candidates and resampling from a proposal, or generating actions directly, a learned flow iteratively transports the candidate population based on its rollout evaluations. Our framework is theoretically grounded in a splitting of the Wasserstein gradient flow of a free energy over action populations. The resulting proximal step defines flow-matching targets using candidates obtained by a higher-budget optimizer from the populations FlowOpt Policy encounters, enabling self-supervised training without demonstration data. The same formulation also motivates attention over the population, allowing each candidate's update to depend on the others' locations and rollout costs. We further show that classical methods such as MPPI and CEM emerge as special cases of this mechanism. Across physics-based and learned world-model tasks, FlowOpt Policy outperforms both handcrafted and learned sampling-based planners, and generalizes better than state-conditioned generative policies to unseen objectives, as it learns how to optimize rather than what to output.
-        </div>
+          </div>
+  <div class="cite-box" hidden>
+  <pre>@article{saravanos2026flowopt,
+  title={FlowOpt Policy: Learning to Optimize Actions with Flows},
+  author={Saravanos, Augustinos D and So, Oswin and Fan, Chuchu},
+  journal={arXiv preprint arXiv:2611.40804},
+  year={2026}
+}</pre>
+          </div>
         </div>
       </article>
 
