@@ -20,7 +20,7 @@
     --muted: #8a8a8a;      /* secondary text */
     --accent: #1d4f91;     /* link color – deep navy blue, distinct from the red accents (was #0576c1) */
     --accent-weak: #cde3ff;
-    --mit-red: #a31f34;      /* MIT red – emphasis, venues, accents */
+    --mit-red: #750014;      /* emphasis, venues, accents – set to the burgundy below (was MIT red #a31f34) */
     --mit-burgundy: #750014; /* MIT burgundy – top bar, active nav, job-market box */
     --card: #ffffff;
     --border: #e2e2e2;
@@ -61,7 +61,8 @@
     .hero-photo { grid-area: photo; float: right; width: 280px; margin: 18px 0 20px 36px; }
     .hero .notice { display: flow-root; } /* keep the box beside the photo instead of under it */
     .title { font-size: 40px; color: var(--text); font-weight: 600; margin-top: 10px; margin-bottom: 2px;   /* ↓ Tightens spacing below name */}
-    .subtitle { font-size: 27px; color: var(--text); margin-top: 4px; font-weight: 400; }
+    .subtitle { font-size: 21px; color: var(--text); margin-top: 4px; font-weight: 400; }
+    .tagline { font-size: 19px; color: var(--mit-burgundy); margin-top: 6px; font-weight: 400; }  /* research line under the position */
     .portrait { display: block; width: 100%; max-width: 320px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(0,0,0,.35); object-fit: cover; }
     .lead p { margin: 0 0 12px; }
 
@@ -127,6 +128,11 @@
 
     /* Responsive */
     @media (max-width: 860px) {
+      .viz-strip { gap: 8px; }
+      .viz-strip img { height: 110px; }
+      .viz-quad { height: 110px; }
+      .viz-strip figcaption { font-size: 12px; }
+      br.wide-only { display: none; }  /* fixed line breaks apply on wide screens only */
       .hero {
         display: grid;
         grid-template-columns: auto 1fr;
@@ -140,7 +146,8 @@
       .hero-photo { float: none; width: auto; margin: 0; }
       .portrait { width: 104px; max-width: 104px; height: 104px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
       .title { font-size: 26px; line-height: 1.15; }
-      .subtitle { font-size: 18px; }
+      .subtitle { font-size: 15px; }
+      .tagline { font-size: 14px; }
       .topbar { justify-content: center; }
       .news-item { grid-template-columns: 100px 1fr; }
       .pub {
@@ -200,12 +207,12 @@
     }
 
     .notice {
-    background: rgba(117, 0, 20, 0.8);   /* burgundy, slightly softened */
+    background: #ecdbde;   /* medium burgundy tint, about 14% (was solid rgba(117, 0, 20, 0.8) with white text) */
     border: 1px solid transparent;
     border-radius: 10px;
     padding: 10px 14px;
     margin: 16px 0;
-    color: #fff;
+    color: var(--mit-burgundy);
     font-weight: 600;
     text-align: center;
   }
@@ -216,15 +223,53 @@
       margin: 18px 0;
       padding: 12px 18px;
       border-radius: 10px;   /* plain tinted box – no left bar, which reads as a quotation */
-      background: #faf3f4;  /* faint MIT-red tint */
-      font-weight: 600;
+      background: #f8f1f2;  /* faint burgundy tint (was #faf3f4, the MIT-red tint) */
+      font-weight: 400;
+      font-style: italic;
+      text-align: center;
       line-height: 1.45;
       color: var(--text);
     }
 
-  .question.vision { font-weight: 400; text-align: justify; }
+  .question.vision { font-weight: 400; font-style: normal; text-align: center; }
+
+  /* Research question: plain centered italic line, no box */
+  .question-line {
+      display: flow-root;   /* stay beside the floated photo */
+      margin: 20px 0;
+      text-align: center;
+      font-style: italic;
+      line-height: 1.45;
+    }
 
   .mit-text { color: var(--mit-red); font-style: italic; }  /* MIT red, italic, normal weight */
+
+  .thrust { color: var(--mit-burgundy); }  /* research thrust titles */
+
+  /* Strip of three research visuals with captions */
+  .viz-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0; clear: both; }
+  .viz-strip figure { margin: 0; }
+  .viz-strip img { display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; }
+  /* 2x2 mosaic inside one strip slot */
+  .viz-quad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 3px; height: 220px;
+      border-radius: 10px; border: 1px solid var(--border); overflow: hidden; background: var(--border); }
+  .viz-strip .viz-quad img { height: 100%; min-height: 0; border: 0; border-radius: 0; }
+  .viz-quad .viz-empty { display: block; background: #f1f1f1; }
+  .viz-strip img.viz-invert { filter: invert(0.94) hue-rotate(180deg); }  /* dark version of a white-background figure; colors keep their hue */
+  .viz-hint { font-size: 12px; line-height: 1.3; font-style: italic; color: var(--muted); opacity: 0.8;
+              text-align: right; margin: 12px 2px -16px 0; clear: both; }
+  @media (hover: none) { .viz-hint { display: none; } }  /* no hover on touch screens */
+  /* Enlarged preview shown while hovering a strip image */
+  .viz-strip img { cursor: zoom-in; }
+  .viz-preview { position: fixed; z-index: 50; pointer-events: none; opacity: 0; transition: opacity .12s ease;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 14px 44px rgba(0,0,0,.38); }
+  .viz-preview.show { opacity: 1; }
+  .viz-preview img { display: block; width: 100%; height: auto; }
+  .viz-preview img.viz-invert { filter: invert(0.94) hue-rotate(180deg); }
+  .viz-preview-label { padding: 8px 12px; font-size: 14px; font-weight: 600; text-align: center; color: var(--text); background: #fff; }
+  .viz-strip figcaption { font-size: 14px; color: var(--mit-burgundy); font-weight: 600; text-align: center; margin-top: 6px; }
 
   .emphasize {
       font-weight: 700;
@@ -247,13 +292,14 @@
     <header id="about" class="hero" role="banner">
       <div class="hero-head">
         <h1 class="title">Augustinos Saravanos</h1>
-        <div class="subtitle">Postdoc at MIT</div>
+        <div class="subtitle">Postdoc at MIT LIDS &amp; AeroAstro</div>
+        <div class="tagline">Bringing the Principles of Optimization &amp; Control into Modern AI</div>
       </div>
       <div class="hero-photo">
         <img class="portrait" src="assets/img/prof_pic.jpg" alt="Portrait of Augustinos Saravanos" />
       </div>
       <div class="lead hero-lead" style="margin-top:14px;">
-          <p>Hi, I'm a <span class="emphasize">postdoctoral researcher</span> at <span class="emphasize">MIT LIDS</span> and <span class="emphasize">AeroAstro</span>, working with
+          <p>Hi, I'm a <strong>postdoctoral researcher</strong> at <strong>MIT LIDS</strong> and <strong>AeroAstro</strong>, working with
                 <a href="https://chuchu.mit.edu/" target="_blank" rel="noopener noreferrer">Chuchu Fan</a>.
               I received my <strong>PhD in Machine Learning</strong> at <strong>Georgia Tech</strong> in 2025, where I was advised by
                 <a href="https://scholar.google.com/citations?hl=en&user=dG9MV7oAAAAJ" target="_blank" rel="noopener noreferrer">Evangelos Theodorou</a>.
@@ -263,13 +309,75 @@
                 I also hold a <strong>M.Sc. in Aerospace Engineering</strong> from <strong>Georgia Tech</strong>, as well as a
                 <strong>Diploma in Electrical and Computer Engineering</strong> from the
                 <strong>University of Patras</strong> in Greece.</p>
-          <div class="question">How can we make complex decisions efficiently, reliably, and at scale?</div>
-          <p>My research focuses on developing algorithms and computational tools at the <strong>intersection</strong> of <span class="emphasize">optimization</span> and <span class="emphasize">artificial intelligence</span> to address this question.</p>
+          <div class="question-line">How can autonomous systems make optimal and reliable decisions in real
+              time, with methods that <strong>scale</strong> and <strong>generalize</strong>?</div>
+          <p>My research addresses this question through the following thrusts across
+              <strong>optimization</strong>, <strong>control theory</strong> and <strong>machine
+              learning</strong>:</p>
+          <p><strong class="thrust">(1) Distributed optimization and control.</strong> My research introduces
+              highly scalable optimization and control architectures that exploit <strong>network</strong>,
+              <strong>temporal</strong> and <strong>hierarchical</strong> decompositions. Key highlights include
+              coordinating <strong>thousands of robots</strong>, steering stochastic distributions with
+              probabilistic safety guarantees, and providing worst-case guarantees through robust
+              optimization.</p>
+          <p><strong class="thrust">(2) Machine learning for scaling optimization.</strong> I design
+              architectures that blend structured optimization algorithms with trainable modules, within convex
+              optimization, model predictive control and large-scale distributed optimization, resulting in
+              architectures that are much faster than classical methods and that generalize to problems up to
+              <strong>250× larger</strong> than seen in training.</p>
+          <p><strong class="thrust">(3) Generative models for optimization and decision-making.</strong> My
+              latest research reveals and embeds optimization principles in modern AI architectures, from
+              attention to flow and diffusion models, leading to <strong>generative models</strong> that
+              <strong>learn how to optimize</strong>, generalizing to unseen tasks and objectives and scaling from
+              a single robot in training to thousands at deployment.</p>
+          <!-- older research paragraphs, superseded by thrusts (1)-(3) above
           <p>From an <strong>algorithmic</strong> and <strong>computational</strong> perspective, I am especially interested in:
-                (1) <span class="mit-text">blending structured optimization algorithms with trainable modules</span> within convex optimization, model predictive control, large-scale distributed optimization, etc.;
-                and (2) <span class="mit-text">revealing or imposing optimization principles in modern AI models</span>, such as generative models and attention-based architectures.</p>
-          <p>From an <strong>applications</strong> standpoint, my work is motivated by challenges in <span class="mit-text">large-scale autonomy and robotics</span>, with broader applications to <span class="mit-text">networked systems, transportation, and resource allocation</span>.</p>
-          <div class="question vision">My long-term vision is that the <strong>most effective approaches to complex decision-making</strong> will emerge from algorithms that combine the <strong>mathematical foundations of optimization</strong> with the <strong>expressivity of modern AI architectures</strong>.</div>
+                (1) <span class="mit-text">blending structured optimization algorithms with trainable modules</span>
+                    within convex optimization, model predictive control, large-scale distributed optimization, etc.;
+                and (2) <span class="mit-text">revealing or imposing optimization principles in modern AI
+                    models</span>, such as generative models and attention-based architectures.</p>
+          <p>From an <strong>applications</strong> standpoint, my work is motivated by challenges in
+              <span class="mit-text">large-scale autonomy and robotics</span>, with broader applications to
+              <span class="mit-text">networked systems, transportation, and resource allocation</span>.</p>
+          -->
+          <div class="viz-hint">Hover over an image</div>
+          <div class="viz-strip">
+            <figure>
+              <div class="viz-quad">
+                  <img class="viz-invert" src="assets/img/research/distributed_ddp.jpg" data-label="Distributed DDP for large-scale multi-agent control" alt="Hundreds of agents passing a column of obstacles">
+                  <img class="viz-invert" src="assets/img/research/distributed_robust.jpg" data-label="Distributed robust optimization for swarms" alt="Robot trajectories crossing a circular field of obstacles under robust constraints">
+                  <img src="assets/img/research/distributed_mpcs.jpg" data-label="Distributed model predictive covariance steering" alt="Five ground robots with predicted uncertainty ellipses heading to their targets">
+                  <img src="assets/img/research/large_scale_optimization.jpg" data-label="1024 drones navigating an obstacle field" alt="Trajectories of a large drone swarm flying through a field of obstacles">
+              </div>
+              <figcaption>Large-scale optimization</figcaption>
+            </figure>
+            <figure>
+              <div class="viz-quad">
+              <img class="viz-invert" src="assets/img/research/deep_distributed.jpg" data-label="Deep distributed optimization architecture" alt="Deep distributed optimization architecture with learned local and global updates">
+              <img src="assets/img/research/power_grid.jpg" data-label="Power grid optimization" alt="Optimization over a power grid network">
+              <img src="assets/img/research/supply_chain.jpg" data-label="Supply chain networks" alt="Flows through a supply chain from factories to warehouses to stores">
+              <img src="assets/img/research/air_mobility.jpg" data-label="Urban air mobility" alt="eVTOL aircraft routed between vertiports around no-fly volumes">
+              </div>
+              <figcaption>ML for scaling optimization</figcaption>
+            </figure>
+            <figure>
+              <div class="viz-quad">
+                  <img src="assets/img/research/train_teaser.jpg" data-label="Training on a single robot" alt="Sampled trajectories for a single robot avoiding obstacles on the way to its goal">
+                  <img src="assets/img/research/unicycles_teaser.jpg" data-label="Deployment on a large robot team" alt="Planned trajectories for a large team of robots navigating a cluttered map">
+                  <img src="assets/img/research/quadrupeds_flow_planning.jpg" data-label="Quadruped team navigation" alt="Four quadruped robots with their planned trajectories overlaid">
+                  <img src="assets/img/research/quadrupeds_shared_payload.jpg" data-label="Quadrupeds carrying a shared payload" alt="Quadruped robots with arms carrying a shared payload">
+                  </div>
+              <figcaption>Generative models for decisions</figcaption>
+            </figure>
+          </div>
+          <div class="question vision">My long-term vision is that the most effective approaches for complex
+              decision-making problems<br class="wide-only"> will embed the <strong>mathematical
+              structure</strong> of <strong>optimization</strong> and <strong>control</strong> within the
+              <strong>expressivity</strong> of <strong>modern AI</strong>,<br class="wide-only"> with applications
+              across robotics and autonomy, cyber-physical systems, and critical networked infrastructure.</div>
+          <p>Through these synergies, I aim to advance <span class="mit-text">scalable and generalizable physical AI for autonomy</span>,
+              <span class="mit-text">trustworthy AI for large-scale networked systems</span> and
+              <span class="mit-text">general-purpose foundation models for decision-making</span>.</p>
           <!--
           <p>My research bridges <strong>optimization</strong>, <strong>machine learning</strong>, and <strong>control theory</strong>
                 towards developing <span class="emphasize">scalable</span> and <span class="emphasize">robust methods</span>  for
@@ -334,6 +442,16 @@
     <section id="publications" aria-labelledby="pubs-title">
       <h2 id="pubs-title">Highlighted Publications</h2>
       <div class="pubs-note">* Equal contribution. See <a href="https://scholar.google.com/citations?user=6XP9s1MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> for full list of publications.</div>
+
+      <article class="pub">
+        <img class="pub-img" src="assets/img/papers/scale_with_the_flow.png" alt="Paper visualization" />
+        <div>
+          <h3 class="pub-title">Scale with the Flow: Learn to Optimize on One, Deploy on Thousands</h3>
+          <p class="pub-authors"><span class="author-me">A.D. Saravanos*</span>, C. Sobolewski* and C. Fan</p>
+          <p class="pub-venue"><span class="venue-name">Robotics: Science and Systems (RSS)</span>, 2027 - Submitted.</p>
+          <!-- TODO: add Abstract / PDF / Cite buttons once the abstract and a public link are available -->
+        </div>
+      </article>
 
       <article class="pub">
         <img class="pub-img" src="assets/img/papers/flowoptpolicy.png" alt="Paper visualization" />
@@ -555,6 +673,7 @@ url={https://openreview.net/forum?id=HL3TvE4Afm}
         </div>   
       </article>
 
+      <!-- Momentum paper: hidden from highlighted publications for now
           <article class="pub">
         <img class="pub-img" src="assets/img/papers/threemsbm.png" alt="Paper visualization" />
         <div>
@@ -579,6 +698,7 @@ url={https://openreview.net/forum?id=HL3TvE4Afm}
           </div>
         </div>    
       </article>
+      -->
 
       <article class="pub">
         <img class="pub-img" src="assets/img/papers/dmpcs.png" alt="Paper visualization" />
@@ -764,5 +884,54 @@ document.querySelectorAll('.pub').forEach(pub => {
   });
 });
 </script>
+
+  <script>
+  // Hover a research-strip image to see it enlarged in a floating preview.
+  (function () {
+    var imgs = document.querySelectorAll('.viz-strip img');
+    if (!imgs.length || !window.matchMedia('(hover: hover)').matches) return;
+    var box = document.createElement('div');
+    box.className = 'viz-preview';
+    box.setAttribute('aria-hidden', 'true');
+    var big = document.createElement('img');
+    big.alt = '';
+    box.appendChild(big);
+    var cap = document.createElement('div');
+    cap.className = 'viz-preview-label';
+    box.appendChild(cap);
+    var CAP_H = 40;  // room reserved for the label bar
+    document.body.appendChild(box);
+    function show(img) {
+      var r = img.getBoundingClientRect();
+      var slot = (img.closest('figure') || img).getBoundingClientRect();  // place relative to the whole slot so a mosaic is not covered
+      var w = Math.min(360, window.innerWidth - 24);
+      var label = img.getAttribute('data-label') || '';
+      var extra = label ? CAP_H : 0;
+      var h = w * (img.naturalHeight || 2) / (img.naturalWidth || 3);
+      var maxH = window.innerHeight - 24 - extra;
+      if (h > maxH) { w = w * maxH / h; h = maxH; }
+      h += extra;
+      var left = r.left + r.width / 2 - w / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
+      var top = slot.top - h - 12;                 // above the slot if it fits,
+      if (top < 12) top = slot.bottom + 12;        // otherwise below it,
+      if (top + h > window.innerHeight - 12) top = Math.max(12, window.innerHeight - h - 12);
+      big.src = img.currentSrc || img.src;
+      big.className = img.classList.contains('viz-invert') ? 'viz-invert' : '';
+      cap.textContent = label;
+      cap.style.display = label ? '' : 'none';
+      box.style.width = w + 'px';
+      box.style.left = left + 'px';
+      box.style.top = top + 'px';
+      box.classList.add('show');
+    }
+    function hide() { box.classList.remove('show'); }
+    imgs.forEach(function (img) {
+      img.addEventListener('mouseenter', function () { show(img); });
+      img.addEventListener('mouseleave', hide);
+    });
+    window.addEventListener('scroll', hide, { passive: true });
+  })();
+  </script>
 </body>
 </html>
