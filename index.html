@@ -128,10 +128,6 @@
 
     /* Responsive */
     @media (max-width: 860px) {
-      .viz-strip { gap: 8px; }
-      .viz-strip img { height: 110px; }
-      .viz-quad { height: 110px; }
-      .viz-strip figcaption { font-size: 12px; }
       br.wide-only { display: none; }  /* fixed line breaks apply on wide screens only */
       .hero {
         display: grid;
@@ -270,6 +266,18 @@
   .viz-preview img.viz-invert { filter: invert(0.94) hue-rotate(180deg); }
   .viz-preview-label { padding: 8px 12px; font-size: 14px; font-weight: 600; text-align: center; color: var(--text); background: #fff; }
   .viz-strip figcaption { font-size: 14px; color: var(--mit-burgundy); font-weight: 600; text-align: center; margin-top: 6px; }
+  /* Narrow screens: slot height follows its width (these rules must come after the base ones above) */
+  @media (max-width: 860px) {
+    .viz-strip { gap: 8px; }
+    .viz-strip img, .viz-quad { height: auto; aspect-ratio: 15 / 11; }
+    .viz-strip .viz-quad img { height: 100%; aspect-ratio: auto; }
+    .viz-strip figcaption { font-size: 12px; }
+  }
+  /* Phones: one mosaic per row */
+  @media (max-width: 600px) {
+    .viz-strip { grid-template-columns: 1fr; gap: 16px; }
+    .viz-strip figcaption { font-size: 14px; }
+  }
 
   .emphasize {
       font-weight: 700;
